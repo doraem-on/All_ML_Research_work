@@ -1,0 +1,76 @@
+{
+  "breach": true,
+  "evidence_kind": "Observed",
+  "note": "Processed release used as observed input in simulation. Gap masks Front_Top. A provisional flag has no authority to finalize a disputed invoice.",
+  "shipment": "S2",
+  "start_min": 0,
+  "terms_sha256": "0xb8f037d89cca5122322624a45b01efff3333b6df3d26cceb2421237e65c9f1e3",
+  "trace": [
+    [
+      26.5,
+      26.1,
+      26.9,
+      27.0,
+      26.7,
+      26.3,
+      26.6,
+      26.9,
+      27.1
+    ],
+    [
+      26.3,
+      25.9,
+      26.7,
+      26.6,
+      26.6,
+      26.4,
+      26.6,
+      26.6,
+      26.8
+    ],
+    [
+      25.9,
+      25.6,
+      26.4,
+      26.2,
+      26.3,
+      26.2,
+      26.5,
+      26.1,
+      26.4
+    ],
+    [
+      25.5,
+      25.2,
+      26.1,
+      25.8,
+      26.0,
+      26.1,
+      26.3,
+      25.7,
+      26.1
+    ],
+    [
+      25.2,
+      25.0,
+      25.7,
+      25.5,
+      25.8,
+      25.9,
+      26.2,
+      25.4,
+      26.0
+    ],
+    [
+      24.8,
+      24.5,
+      25.4,
+      25.3,
+      25.4,
+      25.5,
+      25.7,
+      25.0,
+      25.7
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+figure,page,box,width_px,height_px,x05_px,x06_px,x07_px,y_high_px,high_c,y_low_px,low_c,y_air_px,y_peel_px,air_c,peel_c,notes
+1,6,1_1_1,1500,672,618.5,631.5,644.5,169,30,460,20,311.5,250,25.0,27.0,Solid plateau and separate dash
+2,7,1_1_7,1500,515,473,483.5,493.5,128.5,30,350.5,20,237.5,191.5,25.0,27.0,Solid rising onto a plateau
+3,7,1_1_12,1500,486,425.5,435.5,444,97.5,31,294.5,19,269.5,195.5,20.5,25.0,Peel obscured by humidity line near x435. Interpolate adjoining red trace
+4,7,2_2_1,1500,660,599.5,612.5,624.5,130.5,30,388,20,231,218,26.0,26.5,Nearly parallel red traces
+5,8,2_2_3,1500,692,634.5,648.5,661.5,141.5,30,412.5,20,246,236,26.0,26.5,Separate red traces just after a crossing
+6,8,2_2_6,1500,680,621.5,635.5,648,154.5,30,447,20,269,264,26.0,26.5,Traces touch at x635. Follow separating edge to x637. Peel rounding ambiguous
+7,9,2_2_10,1500,710,645.5,659.5,673,145.5,30,449,20,295,278.5,25.0,25.5,Separate red traces
+8,9,2_2_12,1500,515,468.5,479,488.5,136.5,29,341.5,19,218,175.5,25.0,27.0,Air interpolated across dash gap from x475 to x480

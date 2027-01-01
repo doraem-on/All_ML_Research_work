@@ -1,0 +1,10 @@
+responsible_party_assumed,policy,first_lot,other_lots,carrier,held_for_review,total_debited
+grower,shipment,4000,16000,0,0,20000
+grower,affected_lot,4000,0,0,0,4000
+grower,custody_checked,4000,0,0,0,4000
+carrier,shipment,4000,16000,0,0,20000
+carrier,affected_lot,4000,0,0,0,4000
+carrier,custody_checked,0,0,4000,0,4000
+unknown,shipment,4000,16000,0,0,20000
+unknown,affected_lot,4000,0,0,0,4000
+unknown,custody_checked,0,0,0,4000,0

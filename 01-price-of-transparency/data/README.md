@@ -6,10 +6,12 @@
 
 ## Citrus
 
-[Berry, Defraeye, Wu and Cronje (2020), Ambient-Loaded Citrus in Refrigerated Containers, v2](https://doi.org/10.17632/mvr7m6mcgp.2), Mendeley Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The six unmodified CSV files in citrus/ are from the [versioned archive](https://data.mendeley.com/public-api/zip/mvr7m6mcgp/download/2). Each file describes one loading temperature and packaging combination. The six pallet series are means of fruit temperatures. Day 18 is the endpoint of day 17, so the final instant is excluded from equal-length daily windows. The files support a comparison of decisions on published cooling profiles. They supply no payment data. SHA-256 hashes from Mendeley's file API are recorded in citrus.sha256.
+[Berry, Defraeye, Wu and Cronje (2020), Ambient-Loaded Citrus in Refrigerated Containers, v2](https://doi.org/10.17632/mvr7m6mcgp.2), Mendeley Data, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The six unmodified CSV files in citrus/ are from the [versioned archive](https://data.mendeley.com/public-api/zip/mvr7m6mcgp/download/2). Each file describes one loading temperature and packaging combination. The six pallet series are means of fruit temperatures. The six containers travelled on one vessel from Port Elizabeth to Rotterdam. The final sample at 18 elapsed days closes the last 24-hour period, so the final instant is excluded from equal-length daily windows. The files support a comparison of decisions on published cooling profiles. They supply no payment data. SHA-256 hashes from Mendeley's file API are recorded in citrus.sha256.
 
 ## Mangoes
 
 [Paviet-Salomon et al. (2025), Data in Brief 61, 111803](https://doi.org/10.1016/j.dib.2025.111803), [open article](https://pmc.ncbi.nlm.nih.gov/articles/PMC12266549/), figures 1–8 and table 1. We use approximate numeric readings from graphs only. The linked [raw archive](https://doi.org/10.57745/F9UJGQ) was under annual maintenance during analysis. The authors describe 31 instrumented boxes. We did not download 31 raw traces. The article's images are not redistributed.
 
 All simulated invoices, contract clauses, masking experiments and analysis in this project are independent of the data providers. No endorsement is implied.
+
+See [the extraction audit](STRAWBERRY.md) and [mango calibration instructions](mango_method.md).

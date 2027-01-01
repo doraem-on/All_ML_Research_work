@@ -1,0 +1,18 @@
+# A midflight snapshot from eight published mango plots
+
+**Scope.** `mango_sample.csv` contains approximate readings of the eight box-level plots in Figures 1–8 of [Paviet-Salomon et al. (2025), *Data in Brief* 61, 111803](https://doi.org/10.1016/j.dib.2025.111803). Each row represents a selected position in **one** shipment at approximately 06:00 on 20 April 2023. Table 1 uses Thailand time and places the flight between 00:20 and 12:20 that day. The 06:00 tick falls near the middle of this interval, before boxes were taken out of the container in Paris.
+
+The paper describes 31 instrumented boxes among 148. Its printed page 20 reports smoothing the plotted series with R's `smooth.spline`. The plotted subset therefore supports a cross-sectional illustration only. It cannot recover five-minute observations, excursions over time, spoilage, ground truth for model training or grower receipts. The [authors' source archive](https://doi.org/10.57745/F9UJGQ) is the appropriate source for a full time-series replication.
+
+## How to check the transcription
+
+1. Use the [published PDF](https://pmc.ncbi.nlm.nih.gov/articles/PMC12266549/pdf/) and extract embedded images without resizing. With Poppler, run `pdfimages -f 6 -l 9 -j paper.pdf box`. Match the title printed in each image to its caption in the article, since file numbering can vary across PDF editions. In the copy examined, `box-000.jpg` through `box-007.jpg` matched figures 1 through 8 in order. Box identifiers follow the paper's three coordinates separated here by underscores.
+2. Use the original pixel grid (all images 1,500 pixels wide). The upper-left pixel is (0, 0), with x increasing rightward and y downward. Read the unlabeled hourly tick between the labeled 04/20 05h and 04/20 07h ticks. The three estimated tick centers appear in `x05_px`, `x06_px` and `x07_px`. One horizontal pixel represents roughly four to seven minutes.
+3. Calibrate separately for each panel. The two left-axis temperature ticks are recorded as `y_high_px`, `high_c` and `y_low_px`, `low_c`. Ignore the right-hand humidity scale. At `x06_px` read the center of the dashed red air trace and solid red mango surface trace. Check neighboring columns to distinguish the two, especially near crossings. The red pixel runs help locate the stroke centers. Half-pixel entries indicate visual midpoints.
+4. For either trace, compute `T = high_c + (y - y_high_px) * (low_c - high_c) / (y_low_px - y_high_px)`. Round to the nearest half degree for the CSV estimates. For example, Figure 1 uses 30 °C at y = 169 and 20 °C at y = 460. At x = 631.5, y = 311.5 for air and y = 250 for peel give roughly 25.1 and 27.2 °C, recorded as 25.0 and 27.0 °C.
+
+## Reading uncertainty
+
+The authors report 0.5 °C logger resolution and ±0.6 °C expanded measurement uncertainty (coverage factor 2). Digitization and smoothing add separate uncertainty. A vertical shift of two pixels changes the interpolated value by roughly 0.07–0.12 °C across these plots. Timing error can add more when curves are steep. These are sensitivity checks, not statistical confidence intervals.
+
+Figure 3 has a blue humidity line crossing the solid red curve. Figure 8 has a gap between air dashes. Both estimates use the adjoining strokes. Figure 6 is especially delicate. The solid and dashed red strokes touch near the selected hour. The estimated peel center at y = 264 gives approximately 26.26 °C, which rounds to 26.5 °C. Moving the center down by just one pixel changes that rounded value to 26.0 °C. Repeat any threshold comparison with both values or omit that row. A payment result that depends on this choice is inconclusive.

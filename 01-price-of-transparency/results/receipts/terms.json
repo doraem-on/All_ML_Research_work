@@ -1,0 +1,30 @@
+{
+  "disputed": 20000,
+  "gross": 100000,
+  "hot": "strictly above 4 Celsius",
+  "margin": 0,
+  "minimum_hot_ticks": 3,
+  "minutes": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50
+  ],
+  "missing": "Review if any scheduled position is missing in this example.",
+  "positions": [
+    "Front_Top",
+    "Front_Middle",
+    "Front_Bottom",
+    "Middle_Top",
+    "Middle_Middle",
+    "Middle_Bottom",
+    "Rear_Top",
+    "Rear_Middle",
+    "Rear_Bottom"
+  ],
+  "review_end_seconds": 172800,
+  "rule": "If any and strict majority agree, use their shared outcome. Else review.",
+  "submit_seconds": 86400
+}
