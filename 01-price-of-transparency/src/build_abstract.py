@@ -56,11 +56,11 @@ def main():
     doc.core_properties.author = ""
     doc.core_properties.comments = ""
     sec = doc.sections[0]
-    sec.page_width, sec.page_height = Inches(8.5), Inches(11)
+    sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
     sec.top_margin, sec.bottom_margin = Inches(.78), Inches(.77)
-    sec.left_margin = sec.right_margin = Inches(.90)
+    sec.left_margin = sec.right_margin = Inches(.84)
     doc.styles.add_style("Footnote Text", WD_STYLE_TYPE.PARAGRAPH)
-    for name, size, gap in [("Normal", 12, 5), ("Title", 18, 7), ("Heading 1", 13, 5),
+    for name, size, gap in [("Normal", 11.5, 5), ("Title", 17, 7), ("Heading 1", 13, 5),
                              ("Footnote Text", 9.5, 1)]:
         style = doc.styles[name]
         style.font.name = "Times New Roman"

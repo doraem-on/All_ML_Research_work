@@ -36,3 +36,10 @@ This is a targeted review of 12 publications from 2017–2026. It prioritizes in
 - **More monitoring can improve detection.** Under a rule that penalizes any breach, adding sensors to a fixed set can only preserve or increase the number of flagged loads. That directional result follows from the rule itself. The empirical questions are the size of the effect, whether it persists under alternative rules and what independent evidence supports the decision.
 - **A disagreement has a direction.** An extra deduction relative to a complete-record benchmark and a missed benchmark deduction have different consequences. Report both, plus the fraction referred for review. A protocol can avoid all automatic errors by holding every payment.
 - **Fairness requires additional evidence.** One shipment supports a controlled comparison of settlement rules. Establishing actual unfair losses requires negotiated terms, custody records, quality assessments, payments and appeal outcomes across growers and shipments.
+
+## Additional sources for the seven follow-up experiments
+
+- [Elkan (2001), IJCAI](https://ijcai.org/proceedings/2001/133) motivates choosing a decision threshold from the cost of each error. We test several weightings without assigning a monetary value to an error.
+- [Geifman and El-Yaniv (2019), ICML](https://proceedings.mlr.press/v97/geifman19a.html) study selective prediction. We report coverage and errors together using a logistic model and an explicit review fee. Their neural architecture is outside our experiment.
+- [Jedermann et al. (2026), Data in Brief](https://doi.org/10.1016/j.dib.2026.113157) document paired air and fruit surface temperatures in apple storage. The [four-test extract](../data/apple_method.md) lets us measure differences between channels in complete hours.
+- [Rajkhowa and Qaim (2021), PLOS ONE](https://doi.org/10.1371/journal.pone.0259319) examine digital advice through producer organisations in India. We use [a separate descriptive cross-tabulation](../data/FARM_ACCESS.md) of access by land area. Their survey did not collect our simulated settlement outcomes.
