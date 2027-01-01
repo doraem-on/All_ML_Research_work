@@ -1,0 +1,1 @@
+data/citrus/*.csv -text -diff
