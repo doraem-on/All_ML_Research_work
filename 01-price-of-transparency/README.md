@@ -2,7 +2,7 @@
 
 **Can a change in monitoring change what a grower gets paid for the same cargo?** We replayed temperature records under alternative payment clauses. We also asked whether a machine learning model that estimates temperature more accurately necessarily makes better payment decisions.
 
-[Extended abstract](submission/abstract.md) · [Research report](docs/report.md) · [Literature review](docs/literature.md) · [Data and credits](data/README.md) · [Study design](docs/design.md) · [Settlement contract](contract/README.md)
+[Extended abstract](submission/abstract.md) · [Word file](submission/abstract.docx) · [Research report](docs/report.md) · [Literature review](docs/literature.md) · [Data and credits](data/README.md) · [Study design](docs/design.md) · [Settlement contract](contract/README.md)
 
 ![The any-sensor rule flags 39.8% of complete strawberry hours with nine sensors. A majority rule flags 3.0%. All 172 disagreements come from three records.](results/comparison.png)
 
@@ -39,6 +39,8 @@ forge test -vv
 ```
 
 The [data register](data/README.md) links all sources. For an optional fresh extraction of the [strawberry subset](data/STRAWBERRY.md), install `duckdb==1.4.4` and run `python src/prepare_strawberry.py --cache .cache/strawberry --output data/strawberry.csv` from the project folder. The [mango method](data/mango_method.md) documents the visual transcription. No access keys, live blockchain or private data are required.
+
+The Word file can be rebuilt separately with `python -m pip install python-docx` and `python src/build_abstract.py`. The manuscript text in [abstract.md](submission/abstract.md) is the source for the export.
 
 ## Repository map
 
