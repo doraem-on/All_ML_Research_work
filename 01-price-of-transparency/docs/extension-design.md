@@ -11,3 +11,11 @@ These are exploratory follow-up tests informed by the first analysis (commit b0b
 7. **Ledger comparison.** Replay the same commitments and initial decisions under SQLite and a local Ethereum virtual machine. Separate execution from governance and avoid extrapolation to network transaction costs.
 
 For additional evidence, use a separate multi-position commercial storage dataset where accessible. Respect the source settings and available channels. The agricultural question is whether payment would depend on the choice of evidence even when the cargo stays fixed.
+
+## Exploratory addition after the peer-only run
+
+The contemporaneous classifier gave larger pooled probability error than a training-fold constant. A peer may be a poor proxy for a localized warm spot. Before measuring this alternative we added a simple persistence baseline and a second logistic model with the missing channel's own last available history. The main history feature is the value one hour before the outage. This buffer exceeds the 30-minute gap limit in the processed release. Compare a ten-minute lag as a sensitivity check. Both use a previous complete hour in the same recording with no gaps between blocks. If absent, fall back to the median peer decision. This tests isolated outages in the published grid, not ongoing loss of a device. We retain the original results.
+
+## Additional sensitivity analyses
+
+To check how the end of the measurement window affects the money example, repeat it using just the first 48 elapsed hours. To compare two ways of deferring decisions, also test an explicit rule that refers an unresolved case when the missing position was above 4 °C an hour earlier or its history is unavailable. These comparisons were added after seeing the initial results. For apples use the same six-sample time rule at 1, 1.5, 2, 2.5, 3 and 4 °C and tabulate both directions of disagreement within each trial. The illustrative 2 °C comparison carries no quality or safety interpretation.

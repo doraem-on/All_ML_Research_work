@@ -1,0 +1,6 @@
+operated_acres,households,head_owns_mobile,members,subscribers,subscribers_head_without_mobile,head_owns_mobile_pct,subscriber_pct_of_members,head_without_mobile_pct_of_subscribers
+<2.5,368,227,131,99,32,61.68,75.57,32.32
+2.5 to <5,330,245,202,154,35,74.24,76.24,22.73
+5 to <10,311,243,203,156,36,78.14,76.85,23.08
+>=10,96,79,67,56,8,82.29,83.58,14.29
+All,1105,794,603,465,111,71.86,77.11,23.87

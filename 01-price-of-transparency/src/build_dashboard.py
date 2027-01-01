@@ -91,10 +91,44 @@ td.on{font-weight:750;color:var(--clay);background:#fceadd}
 #verdict{font-weight:650;font-size:1.02rem;margin:12px 0 4px}
 #summary{margin:14px 0;padding:13px 17px;color:#fff;background:#124e47;border-radius:12px}
 #summary strong{color:#f4d98a}
+#receipt{border-top:4px solid var(--jade)}
+#receipt p{max-width:none;margin-top:6px}
+#receipt h3{font-size:1rem;margin:14px 0 4px}
+#receipt .account{grid-template-columns:repeat(3,1fr)}
+#receipt .card strong{font-size:1.55rem}
+#receipt .card.hold{background:#fff2cd;color:#714d05}
+#receipt .card.zero{background:#f4f6f4;color:var(--muted)}
+#receipt .group{gap:12px}
+#receipt summary{cursor:pointer;font-weight:650;padding:8px 0}
+#receipt details{margin-top:12px;border-block:1px solid var(--line)}
+#receipt .scroll{overflow-x:auto;margin-bottom:8px}
+#readings{min-width:550px}
+#readings th:first-child{width:24%}
+#readings td{width:12.66%}
+#appeal{font-size:.9rem}
 footer{margin:16px 1px 20px}
 footer p{max-width:none;margin-top:6px}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.filters{gap:8px}.filters select,#win{min-width:0}}
 @media(max-width:500px){section{padding:12px}.account{gap:6px}.card{padding:8px}.card .caps{letter-spacing:0}table{font-size:.74rem}.group{gap:3px}#grid{gap:5px}.cell{font-size:.9rem}main{margin:12px auto}}
+@media screen and (max-width:570px){
+ #receipt .account{grid-template-columns:1fr;gap:4px}
+ #receipt .card{display:flex;align-items:center;justify-content:space-between;padding:5px 12px}
+ #receipt .card strong{font-size:1.25rem}
+}
+@media print{
+ @page{margin:15mm}
+ body{background:white;color:#111;font:10pt/1.3 system-ui,sans-serif}
+ main{margin:0;width:100%}
+ main>:not(#receipt):not(header),#receipt button{display:none}
+ #receipt{border:0;padding:12px 0}
+ #receipt .card{border:1px solid #bbb;color:black;background:white;padding:8px}
+ #receipt .account{gap:6px;margin:10px 0}
+ #receipt .scroll{overflow:visible}
+ #readings{min-width:0}
+ #receipt th,#receipt td{font-size:9pt;padding:3px 0}
+ #receipt p,#receipt h3,#receipt .muted{font-size:10pt;color:#111}
+ #receipt table,#receipt .account,#appeal{break-inside:avoid}
+}
 </style>
 <main>
 <header><span class="kicker"><i class="mark" aria-hidden="true"></i>The price of transparency</span>
@@ -135,6 +169,32 @@ footer p{max-width:none;margin-top:6px}
 </section>
 </div>
 <div id="summary" aria-live="polite"></div>
+<section id="receipt" aria-labelledby="receiptTitle">
+<div class="row">
+<h2 id="receiptTitle">Simulated settlement receipt</h2>
+<div class="group"><button class="link" id="save">Save text</button><button id="print">Print or save PDF</button></div>
+</div>
+<p id="selection" class="muted"></p>
+<div id="amounts" class="account"></div>
+<p id="reason" role="status"></p>
+<h3>What would change the decision?</h3>
+<p id="clause"></p>
+<p id="anyShift"></p>
+<p id="majorShift"></p>
+<p class="hint">Each change shifts every selected reading by the same amount. These are sensitivity checks, not estimates of sensor error.</p>
+<details id="proof">
+<summary>Selected readings and votes</summary>
+<div class="scroll" role="region" tabindex="0" aria-label="Selected temperatures and counts">
+<table id="readings" aria-label="Selected temperatures in Celsius and vote counts"></table>
+</div>
+</details>
+<div id="appeal">
+<h3>How to challenge this decision</h3>
+<p>Keep this receipt and the original logger files. Check the agreed sensor positions, units, timestamps, calibration and any filled gaps. Ask an independent reviewer to reproduce the six votes and record their reasons.</p>
+<p id="recourse"></p>
+<p class="muted">Research simulation only. No money moves and this page cannot file an appeal. Source · Li et al. (2026), doi.org/10.1016/j.cie.2026.112240, CC BY 4.0. Aligned strawberry records may contain interpolated readings. No spoilage or liability is established.</p>
+</div>
+</section>
 <footer>
 <p id="initial"></p><p id="coverage"></p>
 <p><b>Evidence limits.</b> Li et al. (2026) published aligned temperature data with interpolation.
@@ -180,10 +240,41 @@ let grid="<span></span><span>Front</span><span>Middle</span><span>Rear</span>";
   grid+=`<span>${level}</span>`+[j,j+3,j+6].map(i=>`<button class="cell" id="s${i}"></button>`).join("");
 });
 $("grid").innerHTML=grid;
+// Third-largest tick statistic is the hourly cutoff. Equality clears the rule.
+function cutoff(rows,selected,rank){
+  const descending=(a,b)=>b-a;
+  return rows.map(r=>selected.map(i=>r[i]).sort(descending)[rank]).sort(descending)[2];
+}
+function explain(title,rows,selected,rank,n,limit){
+  const c=cutoff(rows,selected,rank), delta=Math.abs(limit-c).toFixed(5)*1;
+  const change=n>=3 ? `Lower all readings by at least ${delta} °C to clear it.`
+      : delta===0 ? "Any common increase would trigger it."
+      : `Raise all readings by more than ${delta} °C to trigger it.`;
+  return `<b>${title}</b> · ${n}/6 flagged · ${n>=3?"80,000":"100,000"} units. This clause deducts at limits below ${c} °C. ${change}`;
+}
+function receipt(ship,t,rows,limit,o){
+  const selected=ids.filter(i=>active.includes(i)), rank=Math.floor(selected.length/2);
+  const released=o.nAny>=3?80000:100000, held=o.different?20000:0, deducted=o.nMajor>=3?20000:0;
+  const amount=(name,n,color)=>`<div class="card ${n?color:"zero"}"><span class="caps">${name}</span>
+    <strong>${n.toLocaleString("en-US")}</strong></div>`;
+  $("selection").textContent=`${ship} · Starts ${elapsed(t)} from first record · ${selected.length} of 9 sensors · Above ${limit} °C · 100,000 units gross`;
+  $("amounts").innerHTML=amount("Released",released,"")+amount("Held",held,"hold")+amount("Deducted",deducted,"loss");
+  $("reason").textContent=o.different?"The rules disagree. Only the disputed amount goes to review.":
+    deducted?"Both rules trigger a deduction. The simulated settlement is final.":"Both rules clear this hour. The full credit is released.";
+  $("clause").textContent=`Count at least 3 of 6 samples, ten minutes apart. At each sample the required number above ${limit} °C is 1 for any sensor and ${rank+1} for a strict majority. Readings equal to the limit do not count.`;
+  $("anyShift").innerHTML=explain("Any sensor",rows,selected,0,o.nAny,limit);
+  $("majorShift").innerHTML=explain("Strict majority",rows,selected,rank,o.nMajor,limit);
+  $("readings").innerHTML=heading+selected.map(i=>row(positions[i]+" (°C)",rows.map(r=>r[i]),rows.map(r=>r[i]>limit))).join("")+
+    row("Count above",o.hot,o.any)+row("Any sensor",o.any.map(x=>x?"Yes":"No"),o.any)+row("Strict majority",o.majority.map(x=>x?"Yes":"No"),o.majority);
+  $("recourse").textContent=o.different?
+    "In the prototype the reviewer may release or deduct the held amount before 48 hours from contract setup. At the deadline anyone can call expire() to release an unresolved balance.":
+    "The prototype does not reopen settled cases. A correction would require a separate agreement with the buyer.";
+}
 function render(){
   const list=data[$("ship").value], index=+$("win").value, limit=+$("limit").value;
   const rows=list[index][1], profile=+$("profile").value;
   const outcome=evaluate(rows,active,limit);
+  receipt($("ship").value,list[index][0],rows,limit,outcome);
   $("prev").disabled=index===0;
   $("next").disabled=index===list.length-1;
   $("count").textContent=active.length+" of 9 selected";
@@ -230,6 +321,22 @@ $("next").onclick=()=>{$("win").selectedIndex++;render()};
 $("all").onclick=()=>{active=ids.slice();render()};
 $("one").onclick=()=>{active=[+$("profile").value];render()};
 $("reset").onclick=reset;
+let wasOpen=false;
+window.addEventListener("beforeprint",()=>{wasOpen=$("proof").open;$("proof").open=true});
+window.addEventListener("afterprint",()=>{$("proof").open=wasOpen});
+$("print").onclick=()=>window.print();
+$("save").onclick=()=>{
+  const lines=["receiptTitle","selection","amounts","reason","clause","anyShift","majorShift"].map(id=>$(id).textContent.trim());
+  lines[2]=[...$("amounts").children].map(item=>item.textContent.trim().replace(/\s+/g," ")).join(" · ");
+  lines.push("Common shifts are sensitivity checks only.","Selected readings and votes");
+  for(const tr of $("readings").rows) lines.push([...tr.cells].map(c=>c.textContent).join(" | "));
+  lines.push(...[...$("appeal").children].map(el=>el.textContent));
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([lines.join("\n")+"\n"],{type:"text/plain;charset=utf-8"}));
+  link.download=`receipt-${$("ship").value}-${data[$("ship").value][+$("win").value][0]}m-${$("limit").value}C-${ids.filter(i=>active.includes(i)).join("")}.txt`;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
 $("coverage").textContent="Complete windows per shipment · "+["S1","S2","S3","S4","S5","S6"].map(s=>s+" ("+(data[s]?.length||0)+")").join(" · ")+". Only shipments with complete windows can be selected.";
 $("initial").textContent=first?
  `The opening example is deliberately selected. It is the first complete window where the two rules disagree with all nine sensors at 4 °C (${start.s}, ${elapsed(start.t)}).`:

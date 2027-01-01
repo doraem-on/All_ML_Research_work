@@ -196,6 +196,7 @@ def main():
     example_records(x, labels, offsets)
     reconstruct(x, labels, offsets)
     print(f"Analysed {len(x)} complete strawberry hours in {len(set(labels))} series and 108 citrus days.")
+    return x, labels, offsets
 
 
 if __name__ == "__main__":

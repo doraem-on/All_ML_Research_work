@@ -15,3 +15,15 @@
 All simulated invoices, contract clauses, masking experiments and analysis in this project are independent of the data providers. No endorsement is implied.
 
 See [the extraction audit](STRAWBERRY.md) and [mango calibration instructions](mango_method.md).
+
+## Apples
+
+[Jedermann et al. (2026), commercial apple cold storage, version 2](https://doi.org/10.17632/h4sghvyjyt.2). The [paired temperature extract](apple.csv) has 36,005 air and surface pairs from five logger IDs across four tests in one cold room. We extracted and binned measurements, retaining both channels from the same observed timestamp for each pair. The adapted file is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [processing, coverage and checksums](apple_method.md).
+
+## Odisha survey
+
+[Rajkhowa and Qaim (2021), farm households in India](https://doi.org/10.1371/journal.pone.0259319). The [aggregate table](farm_access.csv) derives from the public survey under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No household records are included. [Sampling and variable definitions](FARM_ACCESS.md) explain the denominators. The survey and cargo records have no shared identities.
+
+## Equipment price
+
+The US [Elitech LogEt-1 product listing](https://www.elitechus.com/collections/food-data-logger/products/elitech-loget-1-temperature-data-logger-single-use-pdf-report-usb-port-16000-points) displayed USD 169.99 for ten single-use USB temperature loggers when consulted on 1 January 2027. This is one retail quote. Prices and package options can change. We use the quoted pack price divided by ten as a replaceable cost assumption in [settlement.py](../src/settlement.py). These devices serve as a budget example only. The original recording equipment, labour, installation, communications, shipping, taxes and financing are outside that quote.

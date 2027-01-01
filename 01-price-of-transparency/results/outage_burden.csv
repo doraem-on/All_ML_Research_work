@@ -1,0 +1,17 @@
+rule,channels_missing,policy,masks,cases,review,review_share,deduct,clear,mean_held_full,mean_held_disputed
+any,0,review_any_gap,1,467,0,0.0,186,281,0.0,0.0
+any,0,review_if_unresolved,1,467,0,0.0,186,281,0.0,0.0
+majority,0,review_any_gap,1,467,0,0.0,14,453,0.0,0.0
+majority,0,review_if_unresolved,1,467,0,0.0,14,453,0.0,0.0
+any,1,review_any_gap,9,4203,4203,1.0,0,0,100000.0,20000.0
+any,1,review_if_unresolved,9,4203,2644,0.62907447,1559,0,62907.44706162,12581.48941232
+majority,1,review_any_gap,9,4203,4203,1.0,0,0,100000.0,20000.0
+majority,1,review_if_unresolved,9,4203,25,0.00594813,126,4052,594.81322865,118.96264573
+any,3,review_any_gap,84,39228,39228,1.0,0,0,100000.0,20000.0
+any,3,review_if_unresolved,84,39228,26978,0.68772305,12250,0,68772.30549607,13754.46109921
+majority,3,review_any_gap,84,39228,39228,1.0,0,0,100000.0,20000.0
+majority,3,review_if_unresolved,84,39228,3270,0.08335883,1176,34782,8335.88253288,1667.17650658
+any,9,review_any_gap,1,467,467,1.0,0,0,100000.0,20000.0
+any,9,review_if_unresolved,1,467,467,1.0,0,0,100000.0,20000.0
+majority,9,review_any_gap,1,467,467,1.0,0,0,100000.0,20000.0
+majority,9,review_if_unresolved,1,467,467,1.0,0,0,100000.0,20000.0
